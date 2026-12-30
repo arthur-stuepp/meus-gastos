@@ -1,0 +1,16 @@
+{
+  "ignorar": [
+    "pagamento recebido",
+    "pagamento da fatura de"
+  ],
+  "regras": [
+    {"contem": "ifood", "categoria": "Alimentação", "subtipo": "iFood"},
+    {"contem": "burger king", "categoria": "Alimentação", "subtipo": "Lanches"},
+    {"contem": "supermercado", "categoria": "Mercado", "subtipo": "Supermercado"},
+    {"contem": "farmacia", "categoria": "Saúde / Cuidados", "subtipo": "Farmácia"},
+    {"contem": "uber", "categoria": "Viagem / Transporte", "subtipo": "Uber"},
+    {"contem": "amazon", "categoria": "Compras / Assinaturas", "subtipo": "Amazon"},
+    {"contem": "mercadolivre", "categoria": "Compras / Assinaturas", "subtipo": "Mercado Livre"},
+    {"contem": "google one", "categoria": "Compras / Assinaturas", "subtipo": "Google One", "assinatura": true}
+  ]
+}

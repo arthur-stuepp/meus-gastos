@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    container_name: controle-gasto
+    init: true
+    user: "1000:1000"
+    environment:
+      HOST: 0.0.0.0            # dentro do container; por fora só a própria máquina acessa
+      WEB: /web                # tela compilada na imagem
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - .:/app                 # gastos.db e regras.json ficam nesta pasta
+    ports:
+      - "127.0.0.1:8765:8765"
+    restart: unless-stopped

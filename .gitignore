@@ -1,0 +1,15 @@
+# dados pessoais
+gastos.db*
+*.csv
+*.ofx
+regras.json
+CLAUDE.local.md
+Linha do Tempo*.json
+*.pdf
+
+__pycache__/
+node_modules/
+web/dist/
+regras.json.tmp
+.idea/
+.claude/settings.local.json
