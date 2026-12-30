@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meus gastos</title>
+<meta name="description" content="Controle de gastos do cartão de crédito que roda só no seu computador.">
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: light dark; --fundo: #fafafa; --texto: #18181b; --suave: #5f5f68; --borda: #e2e2e6; --cartao: #fff; --azul: #2370cd; }
+@media (prefers-color-scheme: dark) { :root { --fundo: #101012; --texto: #f4f4f5; --suave: #a6a6b0; --borda: #2c2c31; --cartao: #1b1b1e; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.6 system-ui, sans-serif; }
+main { max-width: 1080px; margin: auto; padding: 72px 20px 48px; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; letter-spacing: -.03em; margin: 0 0 16px; }
+h2 { font-size: 1.6rem; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 8px; text-wrap: balance; }
+p { margin: 0; color: var(--suave); max-width: 62ch; }
+.botao { display: inline-block; margin: 28px 0 48px; padding: 11px 20px; border-radius: 10px; background: var(--azul); color: #fff; font-weight: 600; text-decoration: none; }
+.botao:hover { filter: brightness(1.1); }
+a:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+section { margin-top: 88px; }
+section picture { display: block; margin-top: 24px; }
+img { display: block; width: 100%; height: auto; border: 1px solid var(--borda); border-radius: 14px; }
+pre { margin: 20px 0 0; padding: 18px 20px; overflow-x: auto; background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; font-size: 15px; }
+footer { margin-top: 88px; padding-top: 24px; border-top: 1px solid var(--borda); font-size: 15px; }
+footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+<h1>Meus gastos</h1>
+<p>Importe a fatura do cartão e veja cada compra separada por categoria. Roda no seu computador: suas compras não vão para nenhum servidor.</p>
+<a class="botao" href="https://github.com/arthur-stuepp/meus-gastos">Ver no GitHub</a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="prints/painel-escuro.png"><img src="prints/painel-claro.png" width="1280" height="860" alt="Painel de uma fatura, com o total por cartão e por categoria"></picture>
+<section>
+<h2>Veja para onde o dinheiro vai, mês a mês</h2>
+<p>Cada categoria ao longo das faturas, com total e média. A cor mais forte mostra onde pesou.</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="prints/dashboards-escuro.png"><img src="prints/dashboards-claro.png" width="1280" height="860" loading="lazy" alt="Tabela de gastos por categoria em seis meses"></picture>
+</section>
+<section>
+<h2>Saiba o que já está comprometido</h2>
+<p>As parcelas que ainda vão vencer, somadas por mês, com a sua anotação do que era cada compra.</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="prints/parcelas-escuro.png"><img src="prints/parcelas-claro.png" width="1280" height="860" loading="lazy" alt="Gráfico das parcelas a vencer e lista das compras parceladas"></picture>
+</section>
+<section>
+<h2>Divida as contas com quem mora com você</h2>
+<p>Cada pessoa tem um perfil. Passe uma compra inteira, ou só metade dela, para o outro e compare os gastos.</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="prints/comparar-escuro.png"><img src="prints/comparar-claro.png" width="1280" height="860" loading="lazy" alt="Comparação dos gastos de duas pessoas por fatura"></picture>
+</section>
+<section>
+<h2>Lembre onde foi aquela compra</h2>
+<p>Cruza a hora da compra com a Linha do Tempo do Google Maps e mostra no mapa onde você estava. É opcional.</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="prints/mapa-escuro.png"><img src="prints/mapa-claro.png" width="1280" height="860" loading="lazy" alt="Mapa com os gastos por lugar"></picture>
+</section>
+<section>
+<h2>Como rodar</h2>
+<p>Precisa do Docker. Depois, abra http://localhost:8765, crie um perfil e importe a fatura: OFX ou CSV do Nubank, ou o PDF do cartão Mercado Pago.</p>
+<pre><code>git clone https://github.com/arthur-stuepp/meus-gastos.git
+cd meus-gastos
+cp regras.exemplo.json regras.json
+docker compose up -d</code></pre>
+</section>
+<footer><p>As telas usam pessoas, lojas e valores inventados. Mapa: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Projeto independente, sem ligação com o Nubank ou o Mercado Pago.</p></footer>
+</main>
+</body>
+</html>
